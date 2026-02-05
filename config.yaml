@@ -1,0 +1,42 @@
+# AI Agent 后端服务配置
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  mode: "debug"  # debug, release, test
+
+# Ollama 本地模型配置
+llm:
+  provider: "ollama"
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "qwen2.5:7b"  # 或其他本地模型
+    embedding_model: "nomic-embed-text"  # 用于向量嵌入
+    timeout: 120  # 秒
+    max_tokens: 4096
+
+# PostgreSQL + pgvector 配置
+database:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "postgres"
+  dbname: "agent_demo"
+  sslmode: "disable"
+  max_open_conns: 25
+  max_idle_conns: 5
+
+# Agent 配置
+agent:
+  max_iterations: 10  # ReAct 最大迭代次数
+  max_history: 20     # 保留的最大对话历史轮数
+
+# 向量检索配置
+vector:
+  dimension: 768      # 嵌入向量维度
+  top_k: 5            # 检索返回的文档数量
+
+# 日志配置
+log:
+  level: "debug"      # debug, info, warn, error
+  format: "console"   # console, json
